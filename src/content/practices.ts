@@ -8,61 +8,61 @@ export const practices: Practice[] = [
   {
     id: 'api-design',
     title: 'RESTful API Design',
-    description: 'Design intuitive, consistent, and versioned APIs. Enforce clear naming conventions, proper HTTP semantics, and document via OpenAPI before implementation.',
+    description: 'Consistent, versioned APIs with strict HTTP semantics and OpenAPI contracts.',
   },
   {
     id: 'authentication',
     title: 'Authentication Systems',
-    description: 'Implement JWT-based authentication with access and refresh tokens. Enforce secure storage, strict expiry, and stateless session management.',
+    description: 'Stateless JWT access/refresh flows, OTP verification, and strict token expiry.',
   },
   {
     id: 'authorization',
     title: 'Role-Based Authorization',
-    description: 'Design granular RBAC layers separating tenant, role, and resource access. Authorization logic lives purely at the service layer.',
+    description: 'Granular tenant, role, and resource RBAC enforced cleanly at the service layer.',
   },
   {
     id: 'background-jobs',
     title: 'Background Job Architecture',
-    description: 'Use Celery and Redis to offload heavy computation, reports, and emails. Ensure jobs are idempotent, retryable, and highly observable.',
+    description: 'Idempotent, retryable Celery/RQ queues for reports, billing, and notifications.',
   },
   {
     id: 'multi-tenant',
     title: 'Multi-tenant Architecture',
-    description: 'Architect codebases serving multiple isolated tenants. Tenant context propagates via middleware, enforcing strict data isolation at the query layer.',
+    description: 'Middleware-propagated tenant context with strict schema or query-level isolation.',
   },
   {
     id: 'caching',
     title: 'Caching Strategy',
-    description: 'Apply Redis caching for frequently read data. Handle invalidation explicitly to prevent stale state in business-critical flows.',
+    description: 'Redis caching for hot read paths with explicit invalidation on state changes.',
   },
   {
     id: 'deployment',
     title: 'Containerised Deployment',
-    description: 'Package services with Docker. Orchestrate local environments via Compose and deploy to Linux VPS instances behind Nginx.',
+    description: 'Dockerized services orchestrated via Compose on Linux VPS/AWS behind Nginx and Traefik.',
   },
   {
     id: 'database-design',
     title: 'Database Design',
-    description: 'Model schemas to reflect domain reality. Use Alembic for migrations and enforce data constraints at the database level.',
+    description: 'Domain-driven relational schemas with Alembic migrations and DB-level constraints.',
   },
   {
     id: 'automation',
     title: 'Workflow Automation',
-    description: 'Automate repeatable tasks: data acquisition, reports, and API testing. Reduce human error and surface issues proactively.',
+    description: 'Automated data pipelines, SQL seeding, and Locust/Pytest regression suites.',
   },
   {
     id: 'clean-architecture',
     title: 'Modular Architecture',
-    description: 'Organise code into clear layers: router → service → repository. This enables isolated testing, safe refactoring, and feature reuse.',
+    description: 'Layered router → service → repository boundaries for isolated testing and safe refactoring.',
   },
   {
     id: 'distributed-systems',
     title: 'Distributed Systems & Microservices',
-    description: 'Design decoupled service architectures with pragmatic trade-offs. Extract shared business logic and schemas into pip-installable internal libraries to eliminate data drift across microservices.',
+    description: 'Decoupled services sharing pip-installable schema packages to eliminate data drift.',
   },
   {
     id: 'documentation',
     title: 'Engineering Documentation',
-    description: 'Document architectural decisions and API contracts. Treat future engineers as the primary audience to reduce onboarding friction.',
+    description: 'Clear ADRs and API specs written so new engineers can onboard without friction.',
   },
 ];

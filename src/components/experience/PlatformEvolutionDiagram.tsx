@@ -48,7 +48,7 @@ export function PlatformEvolutionDiagram({ className }: { className?: string }) 
       {/* 1. Original Platform */}
       <Card className="flex flex-col items-center p-5 md:p-6 border border-neutral-300 dark:border-white/20 bg-white dark:bg-surface/30 shadow-sm min-w-[260px] md:min-w-[300px]">
         <h4 className="font-bold text-primary text-lg">MDPlix</h4>
-        <span className="text-sm text-muted mt-1 font-medium">Original Healthcare Platform</span>
+        <span className="text-sm text-muted mt-1 font-medium">Healthcare Platform</span>
       </Card>
 
       <DownArrow className="mt-2" />
