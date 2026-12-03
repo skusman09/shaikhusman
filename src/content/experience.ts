@@ -48,7 +48,7 @@ export const experience: ExperienceItem[] = [
     id: 'urbanhouzz',
     title: 'UrbanHouzz',
     role: 'Backend Software Engineer (Core Architect)',
-    dateRange: 'B2B SaaS Platform',
+    dateRange: 'Real Estate Platform',
     category: 'Product Engineering',
     description: 'Architected and deployed a 10-microservice real estate SaaS ecosystem with isolated tenants, billing, CRM, and omnichannel messaging.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'AWS'],
