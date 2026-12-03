@@ -6,14 +6,14 @@ export const practicesSection = {
 
 export const practices: Practice[] = [
   {
-    id: 'api-auth-security',
-    title: 'API Design & Auth Security',
-    description: 'Versioned OpenAPI/REST endpoints with Pydantic validation, JWT/OTP auth, and service-layer RBAC.',
-  },
-  {
     id: 'multi-tenant',
     title: 'Multi-tenant Architecture',
     description: 'Middleware-enforced tenant context with per-schema, partition, or DB-per-domain isolation.',
+  },
+  {
+    id: 'ai-llm-pipelines',
+    title: 'AI & LLM Pipelines',
+    description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, circuit-broken multi-LLM fallbacks, and LangSmith tracing.',
   },
   {
     id: 'concurrency-idempotency',
@@ -36,9 +36,9 @@ export const practices: Practice[] = [
     description: 'Celery, RQ, and RabbitMQ priority queues for heavy I/O paired with Redis hot-path caching.',
   },
   {
-    id: 'ai-llm-pipelines',
-    title: 'AI & LLM Pipelines',
-    description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, circuit-broken multi-LLM fallbacks, and LangSmith tracing.',
+    id: 'api-auth-security',
+    title: 'API Design & Auth Security',
+    description: 'Versioned OpenAPI/REST endpoints with Pydantic validation, JWT/OTP auth, and service-layer RBAC.',
   },
   {
     id: 'testing-automation',
