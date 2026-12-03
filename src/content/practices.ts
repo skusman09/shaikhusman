@@ -11,6 +11,11 @@ export const practices: Practice[] = [
     description: 'Request-scoped tenant isolation enforced at the middleware layer across shared-schema tenant_id filtering and per-client PostgreSQL schemas.',
   },
   {
+    id: 'distributed-systems',
+    title: 'Distributed Systems & Microservices',
+    description: 'Decoupled service boundaries with dedicated per-service databases and shared internal schema packages.',
+  },
+  {
     id: 'ai-llm-pipelines',
     title: 'AI & LLM Pipelines',
     description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, circuit-broken multi-LLM fallbacks, and LangSmith tracing.',
@@ -19,11 +24,6 @@ export const practices: Practice[] = [
     id: 'concurrency-idempotency',
     title: 'Concurrency & Idempotency',
     description: 'Pessimistic row locking (SELECT FOR UPDATE), idempotent webhooks, and circuit breakers.',
-  },
-  {
-    id: 'distributed-systems',
-    title: 'Distributed Systems & Microservices',
-    description: 'Decoupled service boundaries with dedicated per-service databases and shared internal schema packages.',
   },
   {
     id: 'database-design',
