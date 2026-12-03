@@ -1,5 +1,11 @@
 import { Container } from './ui/Container';
 import { GithubIcon, LinkedinIcon } from './ui/BrandIcons';
+import { hero, contact, social } from '@/content';
+
+const socialIcons = {
+  Github: GithubIcon,
+  Linkedin: LinkedinIcon,
+} as const;
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -11,21 +17,31 @@ export function Footer() {
           {/* Primary Info */}
           <div className="flex flex-col items-center gap-2 mb-8">
             <span className="text-base font-semibold tracking-tight text-primary">
-              Shaikh Mohammed Usman
+              {hero.name}
             </span>
             <span className="text-sm text-muted">
-              Backend Software Engineer &bull; Mumbai, India
+              {hero.role} &bull; {contact.location}
             </span>
           </div>
 
           {/* Social Links */}
           <div className="flex items-center gap-6 mb-8">
-            <a href="https://github.com/skusman09" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-primary transition-colors p-2 rounded-full hover:bg-surface border border-transparent hover:border-border/40" aria-label="GitHub">
-              <GithubIcon className="w-5 h-5" />
-            </a>
-            <a href="https://www.linkedin.com/in/shaikh-usman" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-primary transition-colors p-2 rounded-full hover:bg-surface border border-transparent hover:border-border/40" aria-label="LinkedIn">
-              <LinkedinIcon className="w-5 h-5" />
-            </a>
+            {social.map((item) => {
+              const Icon = socialIcons[item.icon as keyof typeof socialIcons];
+              if (!Icon) return null;
+              return (
+                <a
+                  key={item.platform}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-muted hover:text-primary transition-colors p-2 rounded-full hover:bg-surface border border-transparent hover:border-border/40"
+                  aria-label={item.platform}
+                >
+                  <Icon className="w-5 h-5" />
+                </a>
+              );
+            })}
           </div>
 
           {/* Secondary Info */}
@@ -34,7 +50,7 @@ export function Footer() {
               Built with Astro &bull; React &bull; Tailwind CSS
             </span>
             <span className="text-xs text-muted/50">
-              &copy; {currentYear} Shaikh Mohammed Usman. All rights reserved.
+              &copy; {currentYear} {hero.name}. All rights reserved.
             </span>
           </div>
         </div>

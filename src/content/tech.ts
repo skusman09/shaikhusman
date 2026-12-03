@@ -11,6 +11,7 @@ export const tech: TechGroup[] = [
     items: [
       { name: 'Python', primary: true },
       { name: 'FastAPI', primary: true },
+      { name: 'Java' },
       { name: 'Spring Boot', primary: true },
       { name: 'SQLAlchemy', primary: true },
       { name: 'Pydantic' },

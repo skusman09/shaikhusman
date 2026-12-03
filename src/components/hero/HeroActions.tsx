@@ -1,11 +1,13 @@
 import { cn } from '@/lib/cn';
 import { Download } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '@/components/ui/BrandIcons';
-import { hero } from '@/content';
+import { hero, social } from '@/content';
 
 const btnBase = 'inline-flex items-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none cursor-pointer';
 
 export function HeroActions({ className }: { className?: string }) {
+  const linkedinUrl = social.find((item) => item.platform === 'LinkedIn')?.url;
+
   return (
     <div className={cn("flex flex-wrap items-center justify-center lg:justify-start gap-4 mt-8", className)}>
       {/* Primary CTA — Download Resume */}
@@ -25,21 +27,23 @@ export function HeroActions({ className }: { className?: string }) {
           target="_blank"
           rel="noopener noreferrer"
           className={cn(btnBase, 'h-11 w-11 justify-center border border-border bg-surface hover:bg-surface/80 text-primary shadow-sm')}
-          aria-label="View GitHub"
+          aria-label={hero.cta.secondary.label}
         >
           <GithubIcon className="w-[22px] h-[22px]" />
         </a>
 
         {/* Secondary CTA — LinkedIn */}
-        <a
-          href="https://www.linkedin.com/in/shaikh-usman"
-          target="_blank"
-          rel="noopener noreferrer"
-          className={cn(btnBase, 'h-11 w-11 justify-center border border-border bg-surface hover:bg-surface/80 text-primary shadow-sm')}
-          aria-label="LinkedIn Profile"
-        >
-          <LinkedinIcon className="w-[22px] h-[22px]" />
-        </a>
+        {linkedinUrl && (
+          <a
+            href={linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cn(btnBase, 'h-11 w-11 justify-center border border-border bg-surface hover:bg-surface/80 text-primary shadow-sm')}
+            aria-label="LinkedIn Profile"
+          >
+            <LinkedinIcon className="w-[22px] h-[22px]" />
+          </a>
+        )}
       </div>
     </div>
   );

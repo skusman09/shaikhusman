@@ -57,11 +57,11 @@ export const journey: JourneyPhase[] = [
   },
   {
     title: 'Continuous Learning',
-    description: 'Outside professional work, I continuously explore new technologies by building personal projects. Architecting and deploying StaffOne independently provided deep, hands-on experience with cloud infrastructure, multi-tenant databases, and production hosting.',
+    description: 'Outside professional work, I continuously explore new technologies by building personal projects. Architecting and deploying LibraOne and StaffOne independently provided deep, hands-on experience with agentic AI (Corrective RAG), edge ML, cloud infrastructure, multi-tenant databases, and production hosting.',
     milestones: [
       {
         title: 'Explorations',
-        description: 'Cloud deployment, Infrastructure, Backend architecture, Multi-tenant systems, Production hosting, and Performance optimization.',
+        description: 'Cloud deployment, Infrastructure, Backend architecture, Multi-tenant systems, Agentic AI (CRAG), Production hosting, and Performance optimization.',
       },
     ],
   },

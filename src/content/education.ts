@@ -2,7 +2,7 @@ import type { CertificationItem, EducationItem, ResearchPaperItem } from '@/type
 
 export const educationSection = {
   title: 'Education',
-  description: 'Academic background, academic research, and continuous learning through tech bootcamps.',
+  description: 'Academic background, published research, and continuous learning through tech bootcamps.',
 };
 
 export const education: EducationItem[] = [
@@ -50,11 +50,11 @@ export const researchPapers: ResearchPaperItem[] = [
     date: 'Recent',
     description: 'Authored research focusing on modern computing paradigms and monitoring marine ecosystems using hybrid AI frameworks.',
     certificate: '/documents/4-IJPREMS_Certificate.pdf',
-    link: 'https://www.ijprems.com/ijprems-paper/advancing-marine-biodiversity-monitoring-a-hybrid-deep-learning-and-machine-learning-framework-leveraging-resnet-feature-extraction-with-random-forest-and-knn-classifiers?utm_source=gemini'
+    link: 'https://www.ijprems.com/ijprems-paper/advancing-marine-biodiversity-monitoring-a-hybrid-deep-learning-and-machine-learning-framework-leveraging-resnet-feature-extraction-with-random-forest-and-knn-classifiers'
   },
   {
     id: 'research-jnrid',
-    title: 'Classification Of Marine Species',
+    title: 'Classification of Marine Species',
     issuer: 'JNRID',
     date: 'October 2024',
     description: 'Published academic research paper exploring advanced software implementations, CNNs, and technology impact on species classification.',

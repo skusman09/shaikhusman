@@ -247,7 +247,7 @@ export function ExpandableCard({ item, variant, className }: ExpandableCardProps
             <ProjectIcon className="w-16 h-16 text-muted transition-transform group-hover:scale-110 duration-300" strokeWidth={1} />
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
-            <Heading as="h4" size="xl" className="mb-3">{item.title}</Heading>
+            <Heading as="h3" size="xl" className="mb-3">{item.title}</Heading>
             <Paragraph className="text-muted leading-relaxed mb-5">{item.description}</Paragraph>
             <TechList
               technologies={item.technologies}
