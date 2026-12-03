@@ -6,14 +6,9 @@ export const practicesSection = {
 
 export const practices: Practice[] = [
   {
-    id: 'api-design',
-    title: 'RESTful API Design',
-    description: 'Versioned REST APIs with strict HTTP semantics, Pydantic validation, and OpenAPI specs.',
-  },
-  {
-    id: 'auth-rbac',
-    title: 'Auth & Access Control',
-    description: 'Stateless JWT flows, OTP verification, and tenant/role-scoped RBAC at the service layer.',
+    id: 'api-auth-security',
+    title: 'API Design & Auth Security',
+    description: 'Versioned OpenAPI/REST endpoints with Pydantic validation, JWT/OTP auth, and service-layer RBAC.',
   },
   {
     id: 'multi-tenant',
@@ -39,6 +34,11 @@ export const practices: Practice[] = [
     id: 'async-caching',
     title: 'Async Queues & Caching',
     description: 'Celery, RQ, and RabbitMQ priority queues for heavy I/O paired with Redis hot-path caching.',
+  },
+  {
+    id: 'ai-llm-pipelines',
+    title: 'AI & LLM Pipelines',
+    description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, circuit-broken multi-LLM fallbacks, and LangSmith tracing.',
   },
   {
     id: 'testing-automation',
