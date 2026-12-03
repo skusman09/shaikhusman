@@ -13,11 +13,48 @@ interface ExpandableCardProps {
   className?: string;
 }
 
+const MAX_CARD_TECH = 6;
+
 function TechPill({ label }: { label: string }) {
   return (
     <span className="text-xs px-2.5 py-1 bg-surface border border-border/50 rounded-md text-muted/90 leading-none">
       {label}
     </span>
+  );
+}
+
+function TechList({
+  technologies,
+  maxItems,
+  onShowMore,
+  className,
+}: {
+  technologies?: string[];
+  maxItems?: number;
+  onShowMore?: () => void;
+  className?: string;
+}) {
+  if (!technologies || technologies.length === 0) return null;
+  const visible = maxItems ? technologies.slice(0, maxItems) : technologies;
+  const remaining = maxItems ? Math.max(0, technologies.length - maxItems) : 0;
+
+  return (
+    <div className={cn('flex flex-wrap gap-2', className)}>
+      {visible.map((t, i) => <TechPill key={i} label={t} />)}
+      {remaining > 0 && (
+        onShowMore ? (
+          <button
+            type="button"
+            onClick={onShowMore}
+            className="text-xs px-2.5 py-1 bg-surface border border-border/50 rounded-md text-accent/90 hover:border-accent/40 hover:text-accent leading-none transition-colors cursor-pointer"
+          >
+            +{remaining} more
+          </button>
+        ) : (
+          <TechPill label={`+${remaining} more`} />
+        )
+      )}
+    </div>
   );
 }
 
@@ -122,9 +159,7 @@ function ProjectModal({ item, isOpen, onClose }: { item: Partial<ExperienceItem 
           {item.technologies && item.technologies.length > 0 && (
             <div className="mt-8 pt-6 border-t border-border/40">
               <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Tech Stack</h5>
-              <div className="flex flex-wrap gap-2">
-                {item.technologies.map((t, i) => <TechPill key={i} label={t} />)}
-              </div>
+              <TechList technologies={item.technologies} />
             </div>
           )}
         </div>
@@ -172,11 +207,7 @@ export function ExpandableCard({ item, variant, className }: ExpandableCardProps
           </div>
           <span className="text-sm font-medium text-accent mb-5">{item.role}</span>
           <Paragraph className="text-muted leading-relaxed mb-6">{item.description}</Paragraph>
-          {item.technologies && item.technologies.length > 0 && (
-            <div className="flex flex-wrap gap-2 mb-2">
-              {item.technologies.map((t, i) => <TechPill key={i} label={t} />)}
-            </div>
-          )}
+          <TechList technologies={item.technologies} className="mb-2" />
           <MoreDetailsButton />
         </div>
         <ProjectModal item={item} isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
@@ -217,7 +248,13 @@ export function ExpandableCard({ item, variant, className }: ExpandableCardProps
           </div>
           <div className="p-6 md:p-8 flex flex-col flex-1">
             <Heading as="h4" size="xl" className="mb-3">{item.title}</Heading>
-            <Paragraph className="text-muted leading-relaxed mb-6">{item.description}</Paragraph>
+            <Paragraph className="text-muted leading-relaxed mb-5">{item.description}</Paragraph>
+            <TechList
+              technologies={item.technologies}
+              maxItems={MAX_CARD_TECH}
+              onShowMore={hasContent ? () => setIsModalOpen(true) : undefined}
+              className="mb-6"
+            />
             <div className="flex items-center justify-between pt-5 border-t border-border/40 mt-auto">
               <MoreDetailsButton />
               {!hasContent && <div />} {/* Spacer if no button */}
