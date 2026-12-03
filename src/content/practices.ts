@@ -8,61 +8,46 @@ export const practices: Practice[] = [
   {
     id: 'api-design',
     title: 'RESTful API Design',
-    description: 'Consistent, versioned APIs with strict HTTP semantics and OpenAPI contracts.',
+    description: 'Versioned REST APIs with strict HTTP semantics, Pydantic validation, and OpenAPI specs.',
   },
   {
-    id: 'authentication',
-    title: 'Authentication Systems',
-    description: 'Stateless JWT access/refresh flows, OTP verification, and strict token expiry.',
-  },
-  {
-    id: 'authorization',
-    title: 'Role-Based Authorization',
-    description: 'Granular tenant, role, and resource RBAC enforced cleanly at the service layer.',
-  },
-  {
-    id: 'background-jobs',
-    title: 'Background Job Architecture',
-    description: 'Idempotent, retryable Celery/RQ queues for reports, billing, and notifications.',
+    id: 'auth-rbac',
+    title: 'Auth & Access Control',
+    description: 'Stateless JWT flows, OTP verification, and tenant/role-scoped RBAC at the service layer.',
   },
   {
     id: 'multi-tenant',
     title: 'Multi-tenant Architecture',
-    description: 'Middleware-propagated tenant context with strict schema or query-level isolation.',
+    description: 'Middleware-enforced tenant context with per-schema, partition, or DB-per-domain isolation.',
   },
   {
-    id: 'caching',
-    title: 'Caching Strategy',
-    description: 'Redis caching for hot read paths with explicit invalidation on state changes.',
+    id: 'concurrency-idempotency',
+    title: 'Concurrency & Idempotency',
+    description: 'Pessimistic row locking (SELECT FOR UPDATE), idempotent webhooks, and circuit breakers.',
+  },
+  {
+    id: 'modular-microservices',
+    title: 'Modular & Microservice Design',
+    description: 'Layered service/repository boundaries sharing pip-installable schema libraries to prevent drift.',
+  },
+  {
+    id: 'database-design',
+    title: 'Database Design & Tuning',
+    description: 'PostgreSQL relational modeling, Alembic migrations, strategic indexing, and N+1 elimination.',
+  },
+  {
+    id: 'async-caching',
+    title: 'Async Queues & Caching',
+    description: 'Celery, RQ, and RabbitMQ priority queues for heavy I/O paired with Redis hot-path caching.',
+  },
+  {
+    id: 'testing-automation',
+    title: 'Load Testing & Automation',
+    description: 'Locust concurrency benchmarks (10,000+ users), Pytest/JUnit suites, and Playwright/SQL tooling.',
   },
   {
     id: 'deployment',
     title: 'Containerised Deployment',
-    description: 'Dockerized services orchestrated via Compose on Linux VPS/AWS behind Nginx and Traefik.',
-  },
-  {
-    id: 'database-design',
-    title: 'Database Design',
-    description: 'Domain-driven relational schemas with Alembic migrations and DB-level constraints.',
-  },
-  {
-    id: 'automation',
-    title: 'Workflow Automation',
-    description: 'Automated data pipelines, SQL seeding, and Locust/Pytest regression suites.',
-  },
-  {
-    id: 'clean-architecture',
-    title: 'Modular Architecture',
-    description: 'Layered router → service → repository boundaries for isolated testing and safe refactoring.',
-  },
-  {
-    id: 'distributed-systems',
-    title: 'Distributed Systems & Microservices',
-    description: 'Decoupled services sharing pip-installable schema packages to eliminate data drift.',
-  },
-  {
-    id: 'documentation',
-    title: 'Engineering Documentation',
-    description: 'Clear ADRs and API specs written so new engineers can onboard without friction.',
+    description: 'Dockerized services on Linux, AWS, and Azure behind Nginx and Traefik with CI/CD pipelines.',
   },
 ];
