@@ -8,7 +8,7 @@ export const practices: Practice[] = [
   {
     id: 'multi-tenant',
     title: 'Multi-tenant Architecture',
-    description: 'Middleware-enforced tenant context with per-schema, partition, or DB-per-domain isolation.',
+    description: 'Request-scoped tenant isolation enforced at the middleware layer across shared-schema tenant_id filtering and per-client PostgreSQL schemas.',
   },
   {
     id: 'ai-llm-pipelines',
@@ -23,7 +23,7 @@ export const practices: Practice[] = [
   {
     id: 'modular-microservices',
     title: 'Modular & Microservice Design',
-    description: 'Layered service/repository boundaries sharing pip-installable schema libraries to prevent drift.',
+    description: 'Layered service boundaries with dedicated per-microservice databases and shared pip-installable schema libraries.',
   },
   {
     id: 'database-design',

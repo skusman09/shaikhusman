@@ -35,7 +35,7 @@ export const experience: ExperienceItem[] = [
     ],
     architecture: 'Decoupled 12-microservice architecture allowing clinical (OPD/IPD) and financial (Billing) domains to scale independently.',
     engineeringDecisions: [
-      'Physical database-per-domain isolation on PostgreSQL for healthcare compliance instead of shared tenant_id columns.',
+      'Dedicated PostgreSQL databases per domain paired with scoped tenant_id isolation for healthcare compliance.',
       'Async Pub/Sub via Celery and Redis to prevent Traefik API Gateway timeouts during heavy I/O spikes.',
       'Extracted shared auth and error handling into an internal Python package (mdplix_ms_common) across all services.',
     ],
@@ -140,7 +140,7 @@ export const experience: ExperienceItem[] = [
     ],
     architecture: 'Clean Layered Architecture (API → Controller → Service → Repository) decoupling business logic from routing and persistence.',
     engineeringDecisions: [
-      'Dynamic request routing to per-organization PostgreSQL schemas within a shared instance for strict multi-org isolation.',
+      'Dynamic request routing to isolated per-client PostgreSQL schemas (identical table structure per schema within a shared DB instance).',
       'In-process APScheduler jobs monitoring escalation SLA thresholds and geospatial proximity dispatching.',
       'Custom row-level and role-based authorization (RBAC) restricting access by pipeline zone and sensitivity.',
     ],
