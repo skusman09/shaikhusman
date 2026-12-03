@@ -18,7 +18,7 @@ export const practices: Practice[] = [
   {
     id: 'ai-llm-pipelines',
     title: 'AI & LLM Pipelines',
-    description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, circuit-broken multi-LLM fallbacks, and LangSmith tracing.',
+    description: 'LangGraph Corrective RAG, pgvector HNSW retrieval, resilient multi-provider LLM fallbacks, and LangSmith tracing.',
   },
   {
     id: 'concurrency-idempotency',
@@ -28,7 +28,7 @@ export const practices: Practice[] = [
   {
     id: 'database-design',
     title: 'Database Design & Tuning',
-    description: 'PostgreSQL relational modeling, Alembic migrations, strategic indexing, and N+1 elimination.',
+    description: 'PostgreSQL relational modeling, Alembic migrations, strategic indexing, and N+1 query elimination.',
   },
   {
     id: 'async-caching',
@@ -38,16 +38,16 @@ export const practices: Practice[] = [
   {
     id: 'api-auth-security',
     title: 'API Design & Auth Security',
-    description: 'Versioned OpenAPI/REST endpoints with Pydantic validation, JWT/OTP auth, and service-layer RBAC.',
+    description: 'Versioned REST APIs with OpenAPI specs, Pydantic validation, stateless JWT and OTP auth, and service-layer RBAC.',
   },
   {
     id: 'testing-automation',
     title: 'Load Testing & Automation',
-    description: 'Locust concurrency benchmarks (10,000+ users), Pytest/JUnit suites, and Playwright/SQL tooling.',
+    description: 'Locust concurrency benchmarks (10,000+ users), Pytest and JUnit suites, with Playwright and SQL automation.',
   },
   {
     id: 'deployment',
-    title: 'Containerised Deployment',
+    title: 'Containerized Deployment',
     description: 'Dockerized services on Linux, AWS, and Azure behind Nginx and Traefik with CI/CD pipelines.',
   },
 ];
