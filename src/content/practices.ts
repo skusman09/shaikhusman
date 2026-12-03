@@ -21,9 +21,9 @@ export const practices: Practice[] = [
     description: 'Pessimistic row locking (SELECT FOR UPDATE), idempotent webhooks, and circuit breakers.',
   },
   {
-    id: 'modular-microservices',
-    title: 'Modular & Microservice Design',
-    description: 'Layered service boundaries with dedicated per-microservice databases and shared pip-installable schema libraries.',
+    id: 'distributed-systems',
+    title: 'Distributed Systems & Microservices',
+    description: 'Decoupled service boundaries with dedicated per-service databases and shared internal schema packages.',
   },
   {
     id: 'database-design',
