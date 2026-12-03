@@ -11,8 +11,6 @@ import { PlatformEvolutionDiagram } from '@/components/experience/PlatformEvolut
 import { 
   experience, 
   experienceSection, 
-  journey, 
-  journeySection, 
   projects, 
   projectsSection, 
   tech, 
@@ -90,50 +88,6 @@ const [experienceIntroBefore, experienceIntroAfter] = experienceSection.descript
           <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 items-start">
             {experience.filter(e => e.category === 'Internal Engineering').map((item) => (
               <ExpandableCard client:visible item={item} variant="internal" />
-            ))}
-          </div>
-        </div>
-
-        {/* TIMELINE LAYOUT: Engineering Journey */}
-        <div class="flex flex-col gap-8 md:gap-12">
-          <Heading as="h3" size="2xl" className="tracking-tight">{journeySection.title}</Heading>
-          <div class="relative pl-8 md:pl-0 border-l border-border/50 md:border-none">
-            {/* Desktop Timeline Line */}
-            <div class="hidden md:block absolute top-0 bottom-0 left-[11.5rem] w-px bg-border/50" />
-
-            {journey.map((phase) => (
-              <div class="mb-10 md:flex last:mb-0 relative group">
-                
-                {/* Left Side: Title */}
-                <div class="md:w-[11.5rem] flex-shrink-0 pt-2 md:pr-8 relative">
-                  {/* Mobile Dot */}
-                  <div class="md:hidden absolute top-3.5 -left-[36px] w-2 h-2 bg-accent rounded-full ring-4 ring-background" />
-                  
-                  <span class="text-sm font-semibold text-muted block md:text-right">{phase.title}</span>
-                </div>
-
-                {/* Desktop Dot */}
-                <div class="hidden md:block absolute top-3.5 left-[11.5rem] w-2.5 h-2.5 bg-accent rounded-full -translate-x-1/2 ring-4 ring-background z-10 transition-transform group-hover:scale-125" />
-
-                {/* Right Side: Content */}
-                <div class="md:pl-8 flex-1 mt-4 md:mt-0">
-                  <Card className="p-5 md:p-6">
-                    <Paragraph className="text-primary leading-relaxed mb-4">
-                      {phase.description}
-                    </Paragraph>
-                    {phase.milestones.length > 0 && (
-                      <div class="space-y-3">
-                        {phase.milestones.map(m => (
-                          <div class="pl-4 border-l-2 border-border/50 group-hover:border-accent/50 transition-colors">
-                            <h4 class="text-sm font-semibold text-primary mb-0.5">{m.title}</h4>
-                            <Paragraph size="sm" muted>{m.description}</Paragraph>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </Card>
-                </div>
-              </div>
             ))}
           </div>
         </div>

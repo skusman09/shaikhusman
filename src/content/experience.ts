@@ -2,7 +2,7 @@ import type { ExperienceItem } from '@/types/portfolio';
 
 export const experienceSection = {
   title: 'Engineering Experience',
-  description: 'From April 2024 to May 2026, I operated as a core Backend Software Engineer at Suflon Tech LLP—building reusable multi-tenant platforms, enterprise consulting backends, and internal automation tooling.',
+  description: 'From April 2024 to May 2026, I worked at Suflon Tech LLP—starting by designing MDPlix’s UI/UX product flows before transitioning into core backend engineering across multi-tenant platforms, enterprise consulting, and internal automation.',
   platformEvolutionHeading: 'Platform Architecture Evolution',
   platformEvolutionPlaceholder: `                    MDPlix
                       │
