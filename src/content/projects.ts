@@ -28,8 +28,8 @@ export const projects: Project[] = [
     ],
     businessContext: 'Modernizes physical library operations for multi-tenant residential societies and campuses, providing 1-click circulation, automated late fine calculations, real-time stock audits, and self-serve AI book discovery with zero recurring server-side vision API costs.',
     responsibilities: [
-      'Architected a partition-scoped multi-tenant backend with FastAPI, SQLAlchemy 2.0 (AsyncIO), and Redis token bucket rate limiting with tenant-scoped isolation.',
-      'Engineered an Adaptive Corrective RAG (CRAG) state machine using LangGraph and LangChain Core with query rewriting, pgvector HNSW cosine search, and LangSmith observability.',
+      'Architected a partition-scoped multi-tenant backend with FastAPI/asyncpg and SQLAlchemy 2.0, enforcing tenant isolation via scoped dependency injection and distributed Redis Lua rate limiters (<2ms overhead).',
+      'Engineered an Adaptive Corrective RAG (CRAG) state machine using LangGraph and LangChain Core with query rewriting, pgvector HNSW cosine search (<300ms), and LangSmith observability.',
       'Implemented an on-device Edge ML document scanner using Google LiteRT.js (TFLite WASM/WebGPU) and OpenCV.js WASM for 30+ FPS perspective unwarping and barcode detection with zero cloud inference costs.',
       'Designed a concurrency-safe circulation engine using row-level pessimistic locking (SELECT ... FOR UPDATE) to prevent double-checkout race conditions on physical copies.',
       'Built automated batch catalog ingestion with multi-source fallback (Open Library, Google Books) and Razorpay recurring subscription billing with webhook reconciliation.',
@@ -49,20 +49,20 @@ export const projects: Project[] = [
   },
   {
     id: 'staffone',
-    title: 'StaffOne Workforce Management',
+    title: 'StaffOne — Multi-Tenant Workforce Management SaaS',
     link: 'https://staffoneportal.pages.dev/',
-    description: 'A multi-tenant Workforce Management Platform centralizing onboarding, attendance, leave, and automated payroll.',
-    technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'RQ', 'React', 'Docker'],
-    businessContext: 'Unifies fragmented HR operations into a single platform with timezone-aware attendance tracking and role-based access control.',
+    description: 'A multi-tenant Workforce Management SaaS centralizing onboarding, attendance, leave, and automated payroll with sub-50 ms query performance.',
+    technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'RQ', 'SQLAlchemy', 'APScheduler', 'React', 'Docker'],
+    businessContext: 'Unifies fragmented HR operations into a single multi-tenant platform with strict RBAC, timezone-aware attendance tracking, and accurate automated payroll.',
     responsibilities: [
-      'Architected a Layered Modular Monolith backend ensuring strict separation of concerns.',
-      'Engineered complex domain logic for overlapping leave validation and an automated monthly payroll engine.',
-      'Implemented background job queues (Redis/RQ) for asynchronous tasks like PDF slip generation.'
+      'Architected a Layered Modular Monolith backend in FastAPI & PostgreSQL with strict RBAC, achieving sub-50 ms query times.',
+      'Engineered an automated monthly payroll engine using Python Decimal, processing 1,000+ records with zero calculation drift alongside overlapping leave validation.',
+      'Optimized the async task pipeline using Redis Queue (RQ) and APScheduler for background workflows like PDF slip generation, increasing overall API throughput by 40%.'
     ],
     architecture: 'Layered Modular Monolith with Repository pattern to ensure a highly testable codebase decoupled from the database.',
     engineeringDecisions: [
       'Chose a Modular Monolith over microservices to eliminate distributed transaction overhead while keeping domain boundaries clean.',
-      'Adopted Redis and RQ for asynchronous task processing to maintain minimal operational overhead compared to heavy message brokers.'
+      'Adopted Redis Queue (RQ) and APScheduler for asynchronous task processing to maintain minimal operational overhead compared to heavy message brokers.'
     ],
     keyLearnings: [
       'Timezone-aware attendance tracking requires strict UTC normalization at the database layer with localized presentation at the frontend boundary.'
@@ -70,20 +70,20 @@ export const projects: Project[] = [
   },
   {
     id: 'resource-booking-system',
-    title: 'Resource Booking System API',
+    title: 'ReserveOne — Resource Reservation Engine',
     github: 'https://github.com/skusman09/ResourceBookingSystem',
-    description: 'An enterprise-grade RESTful API built with Java and Spring Boot for managing bookable resources and reservations.',
-    technologies: ['Java 17', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'JWT'],
-    businessContext: 'Provides a robust, scalable foundation for organizations to manage complex resource availability and status workflows.',
+    description: 'An enterprise-grade RESTful reservation engine built with Java 17 and Spring Boot for concurrency-safe resource booking and role-based access.',
+    technologies: ['Java 17', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Docker', 'JWT'],
+    businessContext: 'Provides a robust, scalable foundation for organizations to manage complex resource availability, prevent double-booking, and enforce reservation status workflows.',
     responsibilities: [
-      'Developed advanced pagination, sorting, and reservation filtering (by status, price) using Spring Data JPA.',
-      'Implemented explicit state transition workflows (PENDING, CONFIRMED, CANCELLED) with strict business validation.',
-      'Secured the platform with stateless JWT authentication and differentiated ADMIN/USER role access.'
+      'Prevented booking race conditions via PostgreSQL row-level pessimistic locks and time-slot overlap queries.',
+      'Eliminated Hibernate N+1 queries (reducing O(N) queries to O(1)) using JPA Entity Graphs to prevent database connection leaks.',
+      'Architected stateless REST APIs with JWT/RBAC authentication (ADMIN/USER roles), achieving 82% coverage across 90 JUnit/JaCoCo tests.'
     ],
-    architecture: '12-Factor App methodology following classic Spring Boot controller-service-repository patterns.',
+    architecture: '12-Factor App methodology following classic Spring Boot controller-service-repository patterns with containerized PostgreSQL deployment.',
     engineeringDecisions: [
-      'Leveraged Spring Data JPA Specifications for dynamic multi-criteria queries to avoid brittle native SQL concatenation.',
-      'Applied database-level pessimistic locking during slot confirmation to eliminate race conditions and double-booking.'
+      'Leveraged JPA Entity Graphs and Spring Data JPA Specifications for dynamic multi-criteria queries without N+1 overhead or brittle native SQL concatenation.',
+      'Applied PostgreSQL row-level pessimistic locking and time-slot overlap checks during slot confirmation to eliminate race conditions and double-booking.'
     ],
     keyLearnings: [
       'Modeling booking states as an explicit finite state machine prevents illegal status transitions and reduces defensive business check clutter.'

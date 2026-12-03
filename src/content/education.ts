@@ -25,10 +25,10 @@ export const education: EducationItem[] = [
 export const certifications: CertificationItem[] = [
   {
     id: 'java-anudip',
-    title: 'Java Core-to-Advanced Certification',
+    title: 'Advanced Program on Java Full Stack Development using Angular',
     issuer: 'Anudip Foundation',
     date: '01/2023 - 06/2023',
-    description: 'Comprehensive certification covering object-oriented programming, advanced Java concepts, and enterprise software development principles.',
+    description: 'Comprehensive 381-hour certification covering core-to-advanced Java, object-oriented programming, enterprise software development principles, and full-stack integration with Angular.',
     certificate: '/documents/AnudipCertificate.pdf',
   }
 ];
@@ -47,7 +47,7 @@ export const researchPapers: ResearchPaperItem[] = [
     id: 'research-ijprems',
     title: 'Advancing Marine Biodiversity Monitoring',
     issuer: 'IJPREMS',
-    date: 'Recent',
+    date: 'March 2025',
     description: 'Authored research focusing on modern computing paradigms and monitoring marine ecosystems using hybrid AI frameworks.',
     certificate: '/documents/4-IJPREMS_Certificate.pdf',
     link: 'https://www.ijprems.com/ijprems-paper/advancing-marine-biodiversity-monitoring-a-hybrid-deep-learning-and-machine-learning-framework-leveraging-resnet-feature-extraction-with-random-forest-and-knn-classifiers'

@@ -11,7 +11,7 @@ export const tech: TechGroup[] = [
     items: [
       { name: 'Python', primary: true },
       { name: 'FastAPI', primary: true },
-      { name: 'Java' },
+      { name: 'Java 17' },
       { name: 'Spring Boot', primary: true },
       { name: 'SQLAlchemy', primary: true },
       { name: 'Pydantic' },
@@ -43,6 +43,9 @@ export const tech: TechGroup[] = [
       { name: 'Cloudflare / Render', primary: true },
       { name: 'AWS EC2' },
       { name: 'AWS S3' },
+      { name: 'Azure' },
+      { name: 'CI/CD' },
+      { name: 'GitHub Actions' },
       { name: 'VPS Hosting' },
     ],
   },
@@ -65,6 +68,7 @@ export const tech: TechGroup[] = [
     items: [
       { name: 'JWT Authentication' },
       { name: 'Role-Based Access Control (RBAC)' },
+      { name: 'OTP Authentication' },
       { name: 'Circuit Breakers' },
       { name: 'Idempotency Patterns' },
       { name: 'Webhook Processing' },

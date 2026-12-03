@@ -115,11 +115,16 @@ const [experienceIntroBefore, experienceIntroAfter] = experienceSection.descript
               <ExpandableCard client:visible item={item} variant="product" />
             ))}
           </div>
+        </div>
 
-          {/* Render Enterprise Consulting items under the same visual section */}
-          {experience.filter(e => e.category === 'Enterprise Consulting').map((item) => (
-            <ExpandableCard client:visible item={item} variant="product" />
-          ))}
+        {/* ENTERPRISE CONSULTING CARDS */}
+        <div class="flex flex-col gap-8 md:gap-12">
+          <Heading as="h3" size="2xl" className="tracking-tight">{experienceSection.enterpriseConsultingHeading}</Heading>
+          <div class="grid gap-8">
+            {experience.filter(e => e.category === 'Enterprise Consulting').map((item) => (
+              <ExpandableCard client:visible item={item} variant="consulting" />
+            ))}
+          </div>
         </div>
 
         {/* INTERNAL TOOL CARDS: Internal Engineering */}

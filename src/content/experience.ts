@@ -2,7 +2,7 @@ import type { ExperienceItem } from '@/types/portfolio';
 
 export const experienceSection = {
   title: 'Engineering Experience',
-  description: 'Since April 2024, I have operated as a core Backend Software Engineer at Suflon Tech LLP. My experience spans building reusable multi-tenant platforms, delivering enterprise consulting solutions, and creating internal automation tools—all unified by a focus on scalable architecture and engineering excellence.',
+  description: 'From April 2024 to May 2026, I operated as a core Backend Software Engineer at Suflon Tech LLP. My experience spans building reusable multi-tenant platforms, delivering enterprise consulting solutions, and creating internal automation tools—all unified by a focus on scalable architecture and engineering excellence.',
   platformEvolutionHeading: 'Platform Architecture Evolution',
   platformEvolutionPlaceholder: `                    MDPlix
                       │
@@ -54,12 +54,12 @@ export const experience: ExperienceItem[] = [
     category: 'Product Engineering',
     description: 'Architected and deployed a 10-microservice ecosystem serving multiple isolated business tenants with complex billing, CRM, and real-time omnichannel communications.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Docker', 'AWS'],
-    businessContext: 'A B2B SaaS platform was needed to serve real estate and clinic businesses with multi-tenant workflows, complex billing, and real-time communications — all serving multiple isolated business tenants simultaneously.',
+    businessContext: 'A B2B SaaS platform was needed to serve real estate businesses with multi-tenant property workflows, complex billing, and real-time communications — serving multiple isolated business tenants simultaneously.',
     responsibilities: [
       'Architected and deployed a 10-microservice ecosystem using FastAPI, async SQLAlchemy, and PostgreSQL.',
       'Designed a centralized shared library (urbanhouzz_common) containing all SQLAlchemy models, Pydantic schemas, and JWT middlewares — enforcing schema consistency across all microservices and eliminating data drift.',
       'Engineered an event-driven notification bus using Celery and Redis, routing omnichannel payloads (SMS, Email, WhatsApp) via a Strategy pattern across Twilio and SendGrid.',
-      'Built a proportional discount settlement algorithm for IPD billing to atomically apply flat discounts across multi-item financial ledgers without breaking ledger integrity.',
+      'Built a proportional discount settlement algorithm in the billing microservice to atomically apply flat discounts across multi-item financial ledgers without breaking ledger integrity.',
       'Developed a Codebase-Driven BI reporting engine using PostgreSQL materialized views and Python metadata registries, enabling dynamic frontend dashboards with real-time analytics.',
     ],
     architecture: 'Per-service database isolation: each domain (users, billing, CRM) uses a dedicated PostgreSQL database, preventing heavy analytics queries from locking critical authentication tables.',
@@ -129,11 +129,11 @@ export const experience: ExperienceItem[] = [
     id: 'pipeline-management',
     title: 'Pipeline Management Platform',
     role: 'Backend Software Engineer (Consulting)',
-    dateRange: 'Enterprise Consulting',
+    dateRange: 'Suflon × AMSYS • Kuwait Client',
     category: 'Enterprise Consulting',
     description: 'Designed and implemented a modern, fully asynchronous backend using FastAPI and SQLAlchemy 2.0. Engineered automated incident response systems, including a geospatial auto-assignment service.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'APScheduler', 'Docker'],
-    businessContext: 'An enterprise client in Kuwait required a highly reliable system to monitor critical pipeline infrastructure. The goal was to track pipeline assets, process real-time sensor payloads, detect anomalies like water loss or leaks, and automatically orchestrate incident responses across multiple organizations securely.',
+    businessContext: 'Assigned by Suflon Tech LLP as a dedicated backend engineering resource in partnership with AMSYS for a Kuwait-based enterprise client. The client required a highly reliable system to monitor critical pipeline infrastructure—tracking pipeline assets, processing real-time sensor payloads, detecting anomalies like water loss or leaks, and automatically orchestrating incident responses across multiple organizations securely.',
     responsibilities: [
       'Designed and implemented a modern, fully asynchronous backend using FastAPI and SQLAlchemy 2.0.',
       'Engineered automated incident response systems, including a geospatial auto-assignment service to dispatch the nearest repair teams.',
@@ -179,13 +179,13 @@ export const experience: ExperienceItem[] = [
   },
   {
     id: 'backend-api-testing',
-    title: 'Woctor Backend Automation API',
+    title: 'Woctor Healthcare API Test & Load Suite',
     role: 'Internal Engineering (SDET)',
     dateRange: 'Internal Tool',
     category: 'Internal Engineering',
-    description: 'Built a centralized load-testing and mock-data generation framework to benchmark the entire 8-microservice platform, identifying silent logical regressions under massive concurrency.',
+    description: 'Built a centralized load-testing and mock-data generation framework for the Woctor (World of Doctor) healthcare ecosystem—covering MDPlix, LabPlix, and RxPlix microservices—to catch silent logical regressions under massive concurrency.',
     technologies: ['Python', 'Locust', 'Pytest', 'Faker', 'SQLAlchemy', 'Alembic'],
-    businessContext: 'As the Woctor microservices ecosystem grew, manual QA and isolated unit tests were insufficient to guarantee performance under high concurrency. This automation framework was built to benchmark the entire platform, identify silent logical regressions, and simulate accurate production traffic.',
+    businessContext: 'As the Woctor (World of Doctor) healthcare ecosystem—spanning MDPlix, LabPlix, and RxPlix microservices—grew, manual QA and isolated unit tests were insufficient to guarantee performance under high concurrency. This automation framework was built to benchmark the healthcare platform, identify silent logical regressions, and simulate accurate production traffic.',
     responsibilities: [
       'Architected a massive Locust-based load testing suite encompassing 50+ domain endpoints across Billing, IPD, OPD, Content, and Catalogue microservices.',
       'Designed highly stateful simulated users that extract, cache, and reuse entity IDs during load tests to maintain strict referential integrity across interconnected workflows.',
