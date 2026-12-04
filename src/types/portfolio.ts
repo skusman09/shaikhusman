@@ -63,14 +63,12 @@ export interface Project {
 }
 
 export type TechCategory = 
-  | 'Backend Engineering'
-  | 'Data & Messaging'
-  | 'DevOps & Infrastructure'
-  | 'Architecture & System Design'
-  | 'Security & Reliability'
-  | 'Automation & Integrations'
-  | 'Supporting Frontend Technologies'
-  | 'Developer Tooling';
+  | 'Languages & Frameworks'
+  | 'Databases, Caching & Async'
+  | 'AI, LLM & Computer Vision'
+  | 'Cloud, DevOps & Infrastructure'
+  | 'Security, Testing & Automation'
+  | 'Supporting Frontend';
 
 export interface TechItem {
   name: string;
