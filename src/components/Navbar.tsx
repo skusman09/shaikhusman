@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
-import { navigation, logo } from '@/content';
+import { navigation, logo } from '@/content/navigation';
 import { Container } from './ui/Container';
 import { ThemeToggle } from './ThemeToggle';
 import { Menu, X, ArrowRight } from 'lucide-react';
