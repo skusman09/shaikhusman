@@ -22,17 +22,18 @@ export const projects: Project[] = [
       'LangChain Core',
       'LangSmith',
       'Razorpay',
+      'Sentry',
+      'Cloudflare R2',
       'React 18',
-      'Cloudflare',
       'Docker'
     ],
     businessContext: 'Modernizes physical libraries for multi-tenant societies and campuses with 1-click circulation, automated late fines, stock audits, and AI discovery at zero server-side vision API cost.',
     responsibilities: [
-      'Partition-scoped multi-tenant FastAPI/asyncpg + SQLAlchemy 2.0 backend with scoped DI isolation and Redis Lua rate limiters (<2ms overhead).',
+      'Partition-scoped multi-tenant FastAPI/asyncpg + SQLAlchemy 2.0 backend with scoped DI isolation, Google OAuth2 workspace switching, and Redis Lua rate limiters (<2ms overhead).',
       'Adaptive Corrective RAG (CRAG) state machine via LangGraph and LangChain Core with query rewriting, pgvector HNSW search (<300ms), and LangSmith tracing.',
       'On-device Edge ML document scanner via Google LiteRT.js (TFLite WASM/WebGPU) and OpenCV.js WASM for 30+ FPS unwarping and barcode detection.',
       'Concurrency-safe circulation engine using SELECT ... FOR UPDATE to prevent double-checkout race conditions.',
-      'Batch catalog ingestion (Open Library, Google Books fallback), Razorpay recurring billing with webhook reconciliation, and async overdue fine/SMTP daemon.',
+      '5 lease-based supervised background workers (CSV/Excel imports, Cloudflare R2 cover processing, Cohere embeddings, Razorpay webhooks, lease cleanup) plus Sentry APM/crash tracking and SMTP overdue sweepers.',
     ],
     architecture: 'Partition-scoped multi-tenant monolith, pgvector (1536-dim HNSW cosine), Web Worker tensor inference, and multi-provider LLM cascade with circuit breaking (Groq, Gemini, SambaNova, BytePlus, OpenRouter).',
     engineeringDecisions: [
@@ -91,7 +92,7 @@ export const projects: Project[] = [
   {
     id: 'payment-service-poc',
     title: 'Payment Service POC',
-    github: 'https://github.com/MYXPS09/ResilientPaymentProcessingService',
+    github: 'https://github.com/skusman09/ResilientPaymentProcessingService',
     description: 'Modular Monolith simulating a resilient payment processor with a 3-state circuit breaker and strict idempotency.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Pydantic'],
     businessContext: 'Validates distributed resilience patterns for handling async payment lifecycles safely against external gateway failures.',

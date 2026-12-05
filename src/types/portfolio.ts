@@ -66,7 +66,7 @@ export type TechCategory =
   | 'Languages & Frameworks'
   | 'Databases, Caching & Async'
   | 'AI, LLM & Computer Vision'
-  | 'Cloud, DevOps & Infrastructure'
+  | 'Cloud, DevOps & Observability'
   | 'Security, Testing & Automation'
   | 'Supporting Frontend';
 
