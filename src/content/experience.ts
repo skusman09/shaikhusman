@@ -130,7 +130,7 @@ export const experience: ExperienceItem[] = [
     dateRange: 'Suflon × AMSYS • Kuwait Client',
     category: 'Enterprise Consulting',
     description: 'Built a fully async FastAPI + SQLAlchemy 2.0 backend with automated incident response and geospatial team dispatching.',
-    technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'APScheduler', 'Docker'],
+    technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'APScheduler', 'Docker', 'Azure'],
     businessContext: 'Assigned by Suflon Tech LLP in partnership with AMSYS for a Kuwait-based enterprise client monitoring pipeline assets, real-time sensor payloads, water loss/leaks, and multi-org incident response.',
     responsibilities: [
       'Architected a fully asynchronous backend using FastAPI and SQLAlchemy 2.0.',

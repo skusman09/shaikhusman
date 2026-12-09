@@ -62,12 +62,14 @@ export interface Project {
   keyLearnings?: string[];
 }
 
-export type TechCategory = 
-  | 'Languages & Frameworks'
-  | 'Databases, Caching & Async'
+export type TechCategory =
+  | 'Backend Languages & Frameworks'
+  | 'Databases, Caching & Async Queues'
   | 'AI, LLM & Computer Vision'
-  | 'Cloud, DevOps & Observability'
-  | 'Security, Testing & Automation'
+  | 'Auth, Security & Resilience'
+  | 'Containers, Infra & CI/CD'
+  | 'Cloud & Edge Platforms'
+  | 'Testing, Automation & Observability'
   | 'Supporting Frontend';
 
 export interface TechItem {
