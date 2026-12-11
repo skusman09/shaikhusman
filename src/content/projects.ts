@@ -73,7 +73,7 @@ export const projects: Project[] = [
   {
     id: 'resource-booking-system',
     title: 'ReserveOne — Resource Reservation Engine',
-    github: 'https://github.com/skusman09/ResourceBookingSystem',
+    github: 'https://github.com/skusman09/ReserveOne',
     description: 'Enterprise Java 17 & Spring Boot REST API for concurrency-safe resource booking, zero N+1 queries, and JWT/RBAC security.',
     technologies: ['Java 17', 'Spring Boot', 'Spring Security', 'PostgreSQL', 'Docker', 'JWT'],
     businessContext: 'Scalable reservation foundation enforcing time-slot availability, preventing double-booking, and managing reservation state transitions.',
