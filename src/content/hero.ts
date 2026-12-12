@@ -9,7 +9,7 @@ export const hero: HeroContent = {
   introduction: 'Backend Software Engineer specializing in designing reusable backend platforms and scalable architectures. I build robust microservice-based applications and resilient automation systems that drive complex enterprise workflows.',
   cta: {
     primary: {
-      label: 'Download Resume',
+      label: 'View Resume',
       href: '/documents/resume.pdf',
     },
     secondary: {

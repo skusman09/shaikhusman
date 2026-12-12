@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
-import { createPortal } from 'react-dom';
+import { useState } from 'react';
 import { cn } from '@/lib/cn';
 import { Heading } from './Heading';
+import { Modal } from './Modal';
 import { Paragraph } from './Paragraph';
 import type { ExperienceItem, Project } from '@/types/portfolio';
 import { X, ExternalLink, Users, CreditCard, CalendarDays, Palette, Pizza, ArrowRight } from 'lucide-react';
@@ -59,113 +59,97 @@ function TechList({
 }
 
 function ProjectModal({ item, isOpen, onClose }: { item: Partial<ExperienceItem & Project>; isOpen: boolean; onClose: () => void }) {
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
-  }, [isOpen]);
-
-  if (!isOpen || typeof document === 'undefined') return null;
-
-  return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 sm:py-12">
-      <div 
-        className="absolute inset-0 bg-background/80 backdrop-blur-sm animate-modal-backdrop"
-        onClick={onClose}
-      />
+  return (
+    <Modal
+      isOpen={isOpen}
+      onClose={onClose}
+      ariaLabel={item.title || 'Project Details'}
+      containerClassName="p-4 sm:p-6 sm:py-12"
+      className="bg-surface/95 border-border/50 max-h-[85vh] sm:max-h-[90vh]"
+    >
+      <div className="flex items-center justify-between p-6 border-b border-border/40 bg-bg/50">
+        <Heading as="h4" size="xl">{item.title}</Heading>
+        <button 
+          onClick={onClose}
+          className="p-2 text-muted hover:text-primary transition-colors hover:bg-surface rounded-full focus:outline-none focus:ring-2 focus:ring-accent"
+          aria-label="Close modal"
+        >
+          <X className="w-5 h-5" />
+        </button>
+      </div>
       
-      <div 
-        className="relative w-full max-w-3xl bg-surface/95 border border-border/50 rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-modal-content max-h-[85vh] sm:max-h-[90vh]"
-        role="dialog"
-      >
-        <div className="flex items-center justify-between p-6 border-b border-border/40 bg-background/50">
-          <Heading as="h4" size="xl">{item.title}</Heading>
-          <button 
-            onClick={onClose}
-            className="p-2 text-muted hover:text-primary transition-colors hover:bg-surface rounded-full focus:outline-none focus:ring-2 focus:ring-accent"
-            aria-label="Close modal"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
+      <div className="p-6 md:p-8 overflow-y-auto">
+        {item.role && <span className="text-sm font-medium text-accent block mb-4">{item.role}</span>}
+        {item.dateRange && <span className="text-xs font-medium px-2.5 py-1 bg-surface rounded-full text-muted border border-border/50 whitespace-nowrap mb-6 inline-block">{item.dateRange}</span>}
         
-        <div className="p-6 md:p-8 overflow-y-auto">
-          {item.role && <span className="text-sm font-medium text-accent block mb-4">{item.role}</span>}
-          {item.dateRange && <span className="text-xs font-medium px-2.5 py-1 bg-surface rounded-full text-muted border border-border/50 whitespace-nowrap mb-6 inline-block">{item.dateRange}</span>}
-          
-          <Paragraph className="text-muted leading-relaxed mb-8">{item.description}</Paragraph>
+        <Paragraph className="text-muted leading-relaxed mb-8">{item.description}</Paragraph>
 
-          <div className="grid sm:grid-cols-2 gap-8">
-            {item.businessContext && (
-              <div className="sm:col-span-2">
-                <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Business Context</h5>
-                <Paragraph size="sm" muted className="leading-relaxed">{item.businessContext}</Paragraph>
-              </div>
-            )}
-            
-            {item.responsibilities && item.responsibilities.length > 0 && (
-              <div>
-                <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Responsibilities</h5>
-                <ul className="space-y-2">
-                  {item.responsibilities.map((r, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
-                      <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
-                      {r}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            
-            {item.engineeringDecisions && item.engineeringDecisions.length > 0 && (
-              <div>
-                <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Engineering Decisions</h5>
-                <ul className="space-y-2">
-                  {item.engineeringDecisions.map((d, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
-                      <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
-                      {d}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-            
-            {item.architecture && (
-              <div className="sm:col-span-2">
-                <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Architecture</h5>
-                <Paragraph size="sm" muted className="leading-relaxed">{item.architecture}</Paragraph>
-              </div>
-            )}
-            
-            {item.keyLearnings && item.keyLearnings.length > 0 && (
-              <div className="sm:col-span-2">
-                <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Key Learnings</h5>
-                <ul className="space-y-2">
-                  {item.keyLearnings.map((l, i) => (
-                    <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
-                      <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
-                      {l}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-          </div>
+        <div className="grid sm:grid-cols-2 gap-8">
+          {item.businessContext && (
+            <div className="sm:col-span-2">
+              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Business Context</h5>
+              <Paragraph size="sm" muted className="leading-relaxed">{item.businessContext}</Paragraph>
+            </div>
+          )}
           
-          {item.technologies && item.technologies.length > 0 && (
-            <div className="mt-8 pt-6 border-t border-border/40">
-              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Tech Stack</h5>
-              <TechList technologies={item.technologies} />
+          {item.responsibilities && item.responsibilities.length > 0 && (
+            <div>
+              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Responsibilities</h5>
+              <ul className="space-y-2">
+                {item.responsibilities.map((r, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
+                    <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
+                    {r}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          
+          {item.engineeringDecisions && item.engineeringDecisions.length > 0 && (
+            <div>
+              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Engineering Decisions</h5>
+              <ul className="space-y-2">
+                {item.engineeringDecisions.map((d, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
+                    <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+          
+          {item.architecture && (
+            <div className="sm:col-span-2">
+              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Architecture</h5>
+              <Paragraph size="sm" muted className="leading-relaxed">{item.architecture}</Paragraph>
+            </div>
+          )}
+          
+          {item.keyLearnings && item.keyLearnings.length > 0 && (
+            <div className="sm:col-span-2">
+              <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Key Learnings</h5>
+              <ul className="space-y-2">
+                {item.keyLearnings.map((l, i) => (
+                  <li key={i} className="flex gap-2 text-sm text-muted leading-relaxed">
+                    <span className="text-accent/50 mt-1 flex-shrink-0">›</span>
+                    {l}
+                  </li>
+                ))}
+              </ul>
             </div>
           )}
         </div>
+        
+        {item.technologies && item.technologies.length > 0 && (
+          <div className="mt-8 pt-6 border-t border-border/40">
+            <h5 className="text-xs font-bold uppercase tracking-widest text-accent/70 mb-3">Tech Stack</h5>
+            <TechList technologies={item.technologies} />
+          </div>
+        )}
       </div>
-    </div>,
-    document.body
+    </Modal>
   );
 }
 
