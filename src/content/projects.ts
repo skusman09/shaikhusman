@@ -8,7 +8,7 @@ export const projectsSection = {
 export const projects: Project[] = [
   {
     id: 'lib-mgmt-saas',
-    title: 'LibraOne — AI-Powered Multi-Tenant Library SaaS',
+    title: 'LibraOne — AI Library Management SaaS',
     link: 'https://libraone.pages.dev/',
     description: 'Manages physical libraries across campuses and societies—featuring AI book discovery (LangGraph RAG), camera book/barcode scanning, double-checkout protection, and automated Razorpay billing.',
     technologies: [
@@ -51,7 +51,7 @@ export const projects: Project[] = [
   },
   {
     id: 'staffone',
-    title: 'StaffOne — Multi-Tenant Workforce Management SaaS',
+    title: 'StaffOne — Workforce Management SaaS',
     link: 'https://staffoneportal.pages.dev/',
     description: 'Centralizes employee onboarding, attendance tracking, leave management, and automated payroll for distributed teams with sub-50ms query performance.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'RQ', 'SQLAlchemy', 'APScheduler', 'React', 'Docker'],
@@ -93,7 +93,7 @@ export const projects: Project[] = [
   },
   {
     id: 'payment-service-poc',
-    title: 'Payment Service POC',
+    title: 'Resilient Payment Processing Service',
     github: 'https://github.com/skusman09/ResilientPaymentProcessingService',
     description: 'Modular Monolith simulating a resilient payment processor with a 3-state circuit breaker and strict idempotency.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'Celery', 'Pydantic'],
