@@ -10,7 +10,7 @@ export const projects: Project[] = [
     id: 'lib-mgmt-saas',
     title: 'LibraOne — AI-Powered Multi-Tenant Library SaaS',
     link: 'https://libraone.pages.dev/',
-    description: 'Multi-tenant library SaaS with LangGraph Corrective RAG, on-device LiteRT.js/OpenCV.js Edge ML scanning, pessimistic circulation locking, and Razorpay billing.',
+    description: 'Manages physical libraries across campuses and societies—featuring AI book discovery (LangGraph RAG), camera book/barcode scanning, double-checkout protection, and automated Razorpay billing.',
     technologies: [
       'FastAPI',
       'PostgreSQL (pgvector)',
@@ -53,7 +53,7 @@ export const projects: Project[] = [
     id: 'staffone',
     title: 'StaffOne — Multi-Tenant Workforce Management SaaS',
     link: 'https://staffoneportal.pages.dev/',
-    description: 'Multi-tenant Workforce Management SaaS centralizing onboarding, attendance, leave, and automated payroll with sub-50ms queries.',
+    description: 'Centralizes employee onboarding, attendance tracking, leave management, and automated payroll for distributed teams with sub-50ms query performance.',
     technologies: ['FastAPI', 'PostgreSQL', 'Redis', 'RQ', 'SQLAlchemy', 'APScheduler', 'React', 'Docker'],
     businessContext: 'Unifies fragmented HR operations into one multi-tenant platform with strict RBAC, timezone-aware attendance, and automated payroll.',
     responsibilities: [
