@@ -1,20 +1,42 @@
-import { Download, ExternalLink, FileText, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Download, ExternalLink, FileText, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { Modal } from '@/components/ui/Modal';
+import { PdfViewer } from './PdfViewer';
 import { hero, resume } from '@/content';
+
+const MIN_ZOOM = 0.75;
+const MAX_ZOOM = 2.5;
+const ZOOM_STEP = 0.25;
 
 interface ResumeModalProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-/** Expanded in-page PDF viewer modal with direct download control. */
+/** Expanded in-page PDF viewer modal with cross-browser mobile rendering and direct download control. */
 export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
+  const [zoom, setZoom] = useState(1);
+  const [numPages, setNumPages] = useState(0);
+
+  useEffect(() => {
+    if (!isOpen) {
+      setZoom(1);
+      setNumPages(0);
+    }
+  }, [isOpen]);
+
+  const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))));
+  const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))));
+  const resetZoom = () => setZoom(1);
+
+  const pageLabel = numPages > 0 ? `${numPages} ${numPages === 1 ? 'page' : 'pages'}` : 'Loading...';
+
   return (
     <Modal
       isOpen={isOpen}
       onClose={onClose}
       ariaLabel={`${hero.name} Resume Preview`}
-      className="max-w-5xl h-auto max-h-[92dvh] sm:h-[90vh]"
+      className="max-w-5xl h-[88dvh] sm:h-[90vh]"
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 sm:gap-3 px-3 py-2.5 sm:px-6 sm:py-4 border-b border-border bg-bg/90 shrink-0">
@@ -36,6 +58,17 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href={resume.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center p-1.5 sm:px-3 sm:py-2 rounded-lg text-xs sm:text-sm font-medium border border-border bg-surface hover:bg-bg text-primary transition-colors shadow-sm"
+            aria-label="Open PDF in new tab"
+            title="Open PDF in new tab"
+          >
+            <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+            <span className="hidden md:inline ml-1.5">Open</span>
+          </a>
+          <a
+            href={resume.url}
             download
             className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-medium bg-accent text-white hover:bg-accent/90 transition-colors shadow-sm"
           >
@@ -54,55 +87,50 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
         </div>
       </div>
 
-      {/* Framed Document Viewport */}
-      <div className="w-full sm:flex-1 bg-bg/70 p-1.5 sm:p-4 overflow-hidden flex flex-col">
-        <div className="relative w-full aspect-[210/297] max-h-[calc(92dvh-4.5rem)] sm:aspect-auto sm:max-h-none sm:flex-1 rounded-lg sm:rounded-xl border border-border shadow-inner overflow-auto bg-white">
-          <object
-            data={`${resume.url}#toolbar=0&navpanes=0&view=FitH`}
-            type="application/pdf"
-            className="absolute inset-0 w-full h-full block"
-            aria-label="Resume PDF Preview"
-          >
-            <div className="flex flex-col items-center justify-center h-full p-5 sm:p-6 text-center gap-4 bg-surface">
-              <div className="h-12 w-12 rounded-xl bg-accent/10 border border-accent/25 flex items-center justify-center text-accent">
-                <FileText className="w-6 h-6" />
-              </div>
-              <div className="space-y-1.5 max-w-sm">
-                <p className="text-sm font-medium text-primary">
-                  Mobile browser preview unavailable
-                </p>
-                <p className="text-xs sm:text-sm text-secondary leading-relaxed">
-                  Your mobile browser doesn&apos;t support inline PDF rendering. Open it in your device viewer or download directly.
-                </p>
-              </div>
-              <div className="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-                <a
-                  href={resume.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-border bg-bg hover:bg-surface text-primary transition-colors shadow-sm w-full sm:w-auto"
-                >
-                  <ExternalLink className="w-4 h-4" />
-                  Open PDF
-                </a>
-                <a
-                  href={resume.url}
-                  download
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium bg-accent text-white hover:bg-accent/90 transition-colors shadow-sm w-full sm:w-auto"
-                >
-                  <Download className="w-4 h-4" />
-                  Download PDF
-                </a>
-              </div>
-            </div>
-          </object>
-        </div>
-      </div>
+      {/* Inline PDF Viewport */}
+      <PdfViewer url={resume.url} zoom={zoom} onDocumentLoad={setNumPages} />
 
-      {/* Footer Hint */}
-      <div className="hidden sm:flex px-6 py-2 border-t border-border bg-bg/90 items-center justify-between text-xs text-secondary shrink-0">
-        <span>PDF Preview &bull; Fit to Width</span>
-        <span>Press Esc to close</span>
+      {/* Footer Controls */}
+      <div className="flex px-3 py-2 sm:px-6 border-t border-border bg-bg/90 items-center justify-between gap-2 text-xs text-secondary shrink-0">
+        <span className="truncate">
+          <span className="hidden sm:inline">PDF Preview &bull; </span>
+          {pageLabel}
+        </span>
+
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={zoomOut}
+            disabled={zoom <= MIN_ZOOM}
+            className="p-1.5 rounded-md border border-border/60 bg-surface text-primary hover:bg-bg disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            aria-label="Zoom out"
+            title="Zoom out"
+          >
+            <ZoomOut className="w-3.5 h-3.5" />
+          </button>
+          <button
+            type="button"
+            onClick={resetZoom}
+            className="min-w-[3.25rem] px-2 py-1 rounded-md border border-border/60 bg-surface text-primary hover:bg-bg text-center font-medium transition-colors cursor-pointer"
+            aria-label="Reset zoom to fit width"
+            title="Reset to fit width"
+          >
+            {zoom === 1 ? 'Fit' : `${Math.round(zoom * 100)}%`}
+          </button>
+          <button
+            type="button"
+            onClick={zoomIn}
+            disabled={zoom >= MAX_ZOOM}
+            className="p-1.5 rounded-md border border-border/60 bg-surface text-primary hover:bg-bg disabled:opacity-40 disabled:pointer-events-none transition-colors cursor-pointer"
+            aria-label="Zoom in"
+            title="Zoom in"
+          >
+            <ZoomIn className="w-3.5 h-3.5" />
+          </button>
+          <span className="hidden sm:inline text-secondary/70 ml-2 pl-2 border-l border-border">
+            Press Esc to close
+          </span>
+        </div>
       </div>
     </Modal>
   );
